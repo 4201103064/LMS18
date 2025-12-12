@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập: Làm Sạch Dữ Liệu Cộng Đồng</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f8fafc;
+        }
+        .correct-answer {
+            background-color: #dcfce7 !important;
+            border-color: #22c55e !important;
+            color: #15803d !important;
+        }
+        .wrong-answer {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #b91c1c !important;
+        }
+        .section-header {
+            border-left: 5px solid #3b82f6;
+            padding-left: 1rem;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Header / Banner -->
+    <header class="bg-blue-700 text-white p-6 shadow-md">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex items-center gap-3 mb-2 opacity-90">
+                <span class="bg-yellow-400 text-blue-900 text-xs font-bold px-2 py-1 rounded uppercase">IT4 - Unit 2</span>
+                <span class="text-sm font-semibold">Tiết 7 & 8</span>
+            </div>
+            <h1 class="text-2xl md:text-4xl font-bold mb-2">Ôn Tập: Làm Sạch Dữ Liệu Cộng Đồng</h1>
+            <p class="text-blue-100">Tổng hợp kiến thức trọng tâm và kỹ năng xử lý dữ liệu trên Google Sheets.</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto p-6 space-y-10">
+
+        <!-- Section 1: Mục Tiêu Bài Học (Learning Objectives) -->
+        <section class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+            <div class="flex items-center gap-3 mb-4 section-header">
+                <h2 class="text-xl font-bold text-blue-800 uppercase">1. Mục Tiêu Bài Học</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="flex gap-3">
+                    <div class="bg-blue-100 p-2 rounded h-fit text-blue-600"><i data-lucide="target"></i></div>
+                    <div>
+                        <h3 class="font-bold text-slate-800">Phân loại & Thu thập</h3>
+                        <p class="text-slate-600 text-sm">Phân biệt được dữ liệu phân loại và dữ liệu số rời rạc. Thiết kế được phiếu khảo sát tránh lỗi.</p>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <div class="bg-green-100 p-2 rounded h-fit text-green-600"><i data-lucide="check-square"></i></div>
+                    <div>
+                        <h3 class="font-bold text-slate-800">Tổ chức dữ liệu</h3>
+                        <p class="text-slate-600 text-sm">Biết cách đưa dữ liệu từ Google Form vào Google Sheets (Bảng tính).</p>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <div class="bg-orange-100 p-2 rounded h-fit text-orange-600"><i data-lucide="alert-triangle"></i></div>
+                    <div>
+                        <h3 class="font-bold text-slate-800">Nhận diện lỗi</h3>
+                        <p class="text-slate-600 text-sm">Phát hiện được 3 loại lỗi cơ bản: Thiếu dữ liệu, Trùng lặp, Sai loại dữ liệu.</p>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <div class="bg-purple-100 p-2 rounded h-fit text-purple-600"><i data-lucide="wrench"></i></div>
+                    <div>
+                        <h3 class="font-bold text-slate-800">Xử lý & Làm sạch</h3>
+                        <p class="text-slate-600 text-sm">Sử dụng công cụ (như <i>Remove duplicates</i>) để sửa lỗi, chuẩn bị dữ liệu sạch để vẽ biểu đồ.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Nội Dung Chính (Main Content) -->
+        <section>
+            <div class="flex items-center gap-3 mb-6 section-header">
+                <h2 class="text-xl font-bold text-blue-800 uppercase">2. Nội Dung Kiến Thức Trọng Tâm</h2>
+            </div>
+
+            <!-- 2.1 Các loại dữ liệu -->
+            <div class="mb-8">
+                <h3 class="text-lg font-bold text-slate-700 mb-3 flex items-center gap-2">
+                    <span class="bg-slate-200 w-6 h-6 rounded-full flex items-center justify-center text-sm">A</span>
+                    Phân biệt các loại dữ liệu
+                </h3>
+                <div class="overflow-hidden rounded-lg border border-slate-200 shadow-sm mb-4">
+                    <table class="w-full text-left bg-white">
+                        <thead class="bg-slate-100 text-slate-700">
+                            <tr>
+                                <th class="p-4 border-b w-1/4">Loại dữ liệu</th>
+                                <th class="p-4 border-b w-1/3">Đặc điểm nhận dạng</th>
+                                <th class="p-4 border-b">Ví dụ thực tế</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="p-4 font-bold text-purple-700 bg-purple-50">Dữ liệu Phân loại<br><span class="text-xs font-normal text-slate-500">(Categorical Data)</span></td>
+                                <td class="p-4 text-slate-600">
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>Là <b>chữ</b>, từ ngữ, hoặc nhãn dán.</li>
+                                        <li>Dùng để <b>chia nhóm</b> đối tượng.</li>
+                                        <li>Không tính toán cộng trừ được.</li>
+                                    </ul>
+                                </td>
+                                <td class="p-4 text-slate-600">
+                                    <span class="block mb-1">🏷️ <b>Màu sắc:</b> Xanh, Đỏ, Tím...</span>
+                                    <span class="block mb-1">🏷️ <b>Môn học:</b> Toán, Tin, Vẽ...</span>
+                                    <span class="block">🏷️ <b>Thái độ:</b> Rất thích, Bình thường...</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-bold text-green-700 bg-green-50">Dữ liệu Số rời rạc<br><span class="text-xs font-normal text-slate-500">(Discrete Data)</span></td>
+                                <td class="p-4 text-slate-600">
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>Là các <b>con số</b> cụ thể.</li>
+                                        <li>Đếm được (thường là số nguyên).</li>
+                                        <li>Có thể dùng để tính tổng, trung bình.</li>
+                                    </ul>
+                                </td>
+                                <td class="p-4 text-slate-600">
+                                    <span class="block mb-1">🔢 <b>Số lượng sách:</b> 1, 3, 10 quyển.</span>
+                                    <span class="block mb-1">🔢 <b>Số học sinh:</b> 30, 32 bạn.</span>
+                                    <span class="block">🔢 <b>Số điểm 10:</b> 2, 5 điểm.</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 2.2 Cách thu thập dữ liệu đúng (MỚI THÊM VÀO) -->
+            <div class="mb-8">
+                <h3 class="text-lg font-bold text-slate-700 mb-3 flex items-center gap-2">
+                    <span class="bg-slate-200 w-6 h-6 rounded-full flex items-center justify-center text-sm">B</span>
+                    Bí kíp Thiết kế Phiếu Khảo Sát (Thu thập dữ liệu)
+                </h3>
+                <p class="text-slate-600 mb-4 text-sm">Để có dữ liệu sạch ngay từ đầu, câu hỏi trong phiếu khảo sát phải thật rõ ràng. Dưới đây là cách đặt câu hỏi cho từng loại dữ liệu:</p>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Thu thập Dữ liệu Phân loại -->
+                    <div class="bg-purple-50 p-5 rounded-lg border border-purple-200">
+                        <h4 class="font-bold text-purple-800 mb-3 flex items-center gap-2">
+                            <i data-lucide="list-checks" class="w-5 h-5"></i> 1. Thu thập Dữ liệu Phân loại
+                        </h4>
+                        <p class="text-sm text-slate-700 mb-3 text-justify">
+                            Khi hỏi về ý kiến, sở thích, tên gọi... hãy dùng dạng <b>Trắc nghiệm (Multiple Choice)</b> hoặc <b>Hộp kiểm (Checkbox)</b>.
+                        </p>
+                        <div class="bg-white p-3 rounded border border-purple-100">
+                            <p class="text-xs font-bold text-red-500 mb-1">❌ Câu hỏi chưa tốt:</p>
+                            <p class="text-sm text-slate-500 italic mb-3">"Bạn thích môn gì?" (Người điền sẽ viết lung tung: Toán, toán, math... -> Rất khó thống kê)</p>
+                            
+                            <p class="text-xs font-bold text-green-600 mb-1">✅ Câu hỏi Tốt:</p>
+                            <p class="text-sm text-slate-800 font-medium">"Hãy chọn môn học bạn yêu thích nhất:"</p>
+                            <ul class="text-sm text-slate-700 list-disc list-inside ml-2">
+                                <li>Toán</li>
+                                <li>Tiếng Việt</li>
+                                <li>Tiếng Anh</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Thu thập Dữ liệu Số -->
+                    <div class="bg-green-50 p-5 rounded-lg border border-green-200">
+                        <h4 class="font-bold text-green-800 mb-3 flex items-center gap-2">
+                            <i data-lucide="hash" class="w-5 h-5"></i> 2. Thu thập Dữ liệu Số rời rạc
+                        </h4>
+                        <p class="text-sm text-slate-700 mb-3 text-justify">
+                            Khi cần con số để tính toán, câu hỏi phải yêu cầu nhập <b>Số cụ thể</b>. Tránh dùng từ ngữ định tính.
+                        </p>
+                        <div class="bg-white p-3 rounded border border-green-100">
+                            <p class="text-xs font-bold text-red-500 mb-1">❌ Câu hỏi chưa tốt:</p>
+                            <p class="text-sm text-slate-500 italic mb-3">"Bạn đọc nhiều sách không?" (Trả lời: Nhiều, Ít, Bình thường -> Đây là chữ, không vẽ biểu đồ số được!)</p>
+                            
+                            <p class="text-xs font-bold text-green-600 mb-1">✅ Câu hỏi Tốt:</p>
+                            <p class="text-sm text-slate-800 font-medium">"Bạn đã đọc bao nhiêu quyển sách trong tháng qua?"</p>
+                            <div class="mt-2 border border-slate-300 rounded p-1 text-slate-400 text-sm bg-slate-50">
+                                Câu trả lời của bạn (chỉ nhập số)...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2.3 Ba lỗi dữ liệu thường gặp -->
+            <div class="mb-8">
+                <h3 class="text-lg font-bold text-slate-700 mb-3 flex items-center gap-2">
+                    <span class="bg-slate-200 w-6 h-6 rounded-full flex items-center justify-center text-sm">C</span>
+                    Nhận diện & Xử lý lỗi trên Google Sheets
+                </h3>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Lỗi 1 -->
+                    <div class="bg-white p-5 rounded-lg border-t-4 border-yellow-400 shadow-sm">
+                        <div class="font-bold text-yellow-700 mb-2 flex items-center gap-2">
+                            <i data-lucide="x-circle"></i> 1. Thiếu dữ liệu
+                        </div>
+                        <p class="text-sm text-slate-600 mb-3">Ô bị bỏ trống, không có thông tin.</p>
+                        <div class="bg-yellow-50 p-2 rounded text-xs text-yellow-800 font-medium">
+                            Đánh dấu: Màu Vàng 🟡
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-slate-100">
+                            <span class="font-bold text-xs text-slate-500 uppercase">Cách sửa:</span>
+                            <p class="text-sm mt-1">Hỏi lại người được khảo sát và điền bổ sung giá trị đúng.</p>
+                        </div>
+                    </div>
+
+                    <!-- Lỗi 2 -->
+                    <div class="bg-white p-5 rounded-lg border-t-4 border-red-500 shadow-sm">
+                        <div class="font-bold text-red-700 mb-2 flex items-center gap-2">
+                            <i data-lucide="copy"></i> 2. Trùng lặp
+                        </div>
+                        <p class="text-sm text-slate-600 mb-3">Các dòng dữ liệu giống hệt nhau (do điền 2 lần).</p>
+                        <div class="bg-red-50 p-2 rounded text-xs text-red-800 font-medium">
+                            Đánh dấu: Màu Đỏ 🔴
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-slate-100">
+                            <span class="font-bold text-xs text-slate-500 uppercase">Cách sửa:</span>
+                            <p class="text-sm mt-1">Chọn bảng → Menu <b>Data</b> → Chọn <b>Remove duplicates</b> (Xoá trùng lặp).</p>
+                        </div>
+                    </div>
+
+                    <!-- Lỗi 3 -->
+                    <div class="bg-white p-5 rounded-lg border-t-4 border-orange-500 shadow-sm">
+                        <div class="font-bold text-orange-700 mb-2 flex items-center gap-2">
+                            <i data-lucide="type"></i> 3. Sai loại dữ liệu
+                        </div>
+                        <p class="text-sm text-slate-600 mb-3">Nhập "Chữ" vào cột cần nhập "Số". (VD: "3 quyển").</p>
+                        <div class="bg-orange-50 p-2 rounded text-xs text-orange-800 font-medium">
+                            Đánh dấu: Màu Cam 🟠
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-slate-100">
+                            <span class="font-bold text-xs text-slate-500 uppercase">Cách sửa:</span>
+                            <p class="text-sm mt-1">Xoá chữ thừa, chỉ giữ lại số. (VD: Sửa "3 quyển" thành "3").</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Key Takeaway -->
+            <div class="bg-indigo-50 border border-indigo-200 p-4 rounded-lg text-center">
+                <p class="text-indigo-800 font-bold text-lg">
+                    "Dữ liệu Sạch ➔ Biểu đồ Đúng ➔ Kết luận Chính xác"
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 3: Củng cố (Quiz) -->
+        <section>
+            <div class="flex items-center gap-3 mb-6 section-header">
+                <h2 class="text-xl font-bold text-blue-800 uppercase">3. Củng Cố Kiến Thức</h2>
+            </div>
+            
+            <div id="quiz-container" class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm max-w-3xl mx-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="text-sm font-bold text-slate-400 uppercase tracking-wide">Câu hỏi ôn tập</span>
+                    <span id="question-count" class="bg-slate-100 px-3 py-1 rounded-full text-xs font-bold text-slate-600">1/3</span>
+                </div>
+
+                <div id="question-text" class="text-lg font-bold text-slate-800 mb-6 min-h-[60px]">
+                    <!-- Question goes here -->
+                </div>
+
+                <div id="options-container" class="space-y-3">
+                    <!-- Options go here -->
+                </div>
+
+                <div id="feedback" class="mt-4 p-4 rounded-lg text-sm font-bold hidden">
+                    <!-- Feedback goes here -->
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                    <button id="next-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded shadow transition-colors hidden">
+                        Tiếp theo
+                    </button>
+                    <button id="retry-btn" class="bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded shadow transition-colors hidden" onclick="resetQuiz()">
+                        Làm lại
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 text-center py-6 text-slate-500 text-sm border-t border-slate-200 mt-12">
+        <p>© 2025 Tài liệu Ôn tập Tin học Lớp 4 - Vinschool Grand Park</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Quiz Logic
+        const questions = [
+            {
+                text: "Để vẽ biểu đồ chính xác, dữ liệu trong cột 'Số lượng' phải là loại dữ liệu nào?",
+                options: ["Dữ liệu Phân loại (Chữ)", "Dữ liệu Số rời rạc (Số)", "Cả hai đều được"],
+                correct: 1,
+                explanation: "Đúng! Để tính toán và vẽ biểu đồ số, cột dữ liệu phải chứa Số rời rạc."
+            },
+            {
+                text: "Khi phát hiện một bạn điền phiếu khảo sát 2 lần giống hệt nhau, chúng ta sử dụng tính năng nào để xử lý?",
+                options: ["Tô màu đỏ", "Xóa bằng tay từng dòng", "Data > Remove duplicates"],
+                correct: 2,
+                explanation: "Chính xác! Tính năng 'Remove duplicates' trong menu Data giúp xoá dòng trùng lặp nhanh chóng."
+            },
+            {
+                text: "Trong quá trình 'làm sạch' dữ liệu, nếu cột số lượng có chứa chữ (ví dụ: '5 cái'), chúng ta cần làm gì?",
+                options: ["Giữ nguyên", "Chuyển sang cột khác", "Xoá chữ 'cái', chỉ giữ lại số '5'"],
+                correct: 2,
+                explanation: "Đúng! Đây là lỗi Sai loại dữ liệu. Cần xoá chữ để máy tính hiểu đó là số."
+            }
+        ];
+
+        let currentQIndex = 0;
+        const qText = document.getElementById('question-text');
+        const optionsDiv = document.getElementById('options-container');
+        const feedbackDiv = document.getElementById('feedback');
+        const nextBtn = document.getElementById('next-btn');
+        const retryBtn = document.getElementById('retry-btn');
+        const qCount = document.getElementById('question-count');
+
+        function loadQuestion() {
+            const q = questions[currentQIndex];
+            qText.textContent = q.text;
+            qCount.textContent = `${currentQIndex + 1}/${questions.length}`;
+            
+            optionsDiv.innerHTML = '';
+            feedbackDiv.className = "mt-4 p-4 rounded-lg text-sm font-bold hidden";
+            nextBtn.classList.add('hidden');
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-3 rounded border border-slate-200 hover:bg-slate-50 transition-colors font-medium text-slate-700";
+                btn.textContent = opt;
+                btn.onclick = () => checkAnswer(idx, btn);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIdx, btn) {
+            const q = questions[currentQIndex];
+            const buttons = optionsDiv.querySelectorAll('button');
+            buttons.forEach(b => b.disabled = true);
+
+            feedbackDiv.classList.remove('hidden');
+
+            if (selectedIdx === q.correct) {
+                btn.classList.add('correct-answer');
+                feedbackDiv.textContent = "✅ " + q.explanation;
+                feedbackDiv.classList.add('bg-green-50', 'text-green-800', 'border', 'border-green-200');
+            } else {
+                btn.classList.add('wrong-answer');
+                buttons[q.correct].classList.add('correct-answer');
+                feedbackDiv.textContent = "❌ Chưa đúng. Đáp án là: " + q.options[q.correct];
+                feedbackDiv.classList.add('bg-red-50', 'text-red-800', 'border', 'border-red-200');
+            }
+
+            if (currentQIndex < questions.length - 1) {
+                nextBtn.classList.remove('hidden');
+                nextBtn.textContent = "Câu tiếp theo";
+                nextBtn.onclick = () => {
+                    currentQIndex++;
+                    loadQuestion();
+                };
+            } else {
+                retryBtn.classList.remove('hidden');
+            }
+        }
+
+        function resetQuiz() {
+            currentQIndex = 0;
+            retryBtn.classList.add('hidden');
+            loadQuestion();
+        }
+
+        // Start
+        loadQuestion();
+    </script>
+</body>
+</html>
